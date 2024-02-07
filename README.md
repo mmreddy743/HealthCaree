@@ -2,23 +2,13 @@
 
 ## Project Scope
 
-(1) Admin functions, Search, Home page, etc.
+(1) Login, password reset, security QA - Sam
 
-(2) Provider functions Physician, Nurse functions
+(2) Main homepage, admin/patient/provider accounts - Rohith
 
-(3) Patient functions- Scheduling/appointments, insurance
+(3) Make/Change/View appointments, Payment - Jin
 
-(4) Lab Tests and Results details may vary for a test.
-
-(5) Admission, discharge - inpatient, outpatient, office, ER
-
-(6) Pharmacy functions
-
-(7) Revenue Cycle – Payor Reimbursements
-
-(8) Revenue Cycle - Patient Billing and payments
-
-(9) Notificationn
+(4) Admission, discharge - Mudhukar
 
 + Automated testing
 
