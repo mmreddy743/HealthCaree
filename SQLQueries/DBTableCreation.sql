@@ -1,6 +1,6 @@
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(100) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL, 
     password VARCHAR(255) NOT NULL,  -- hashed value with MD5 (128bit)
     role ENUM('admin', 'patient', 'provider') NOT NULL,
     first_name VARCHAR(100),
@@ -42,12 +42,14 @@ CREATE TABLE payments (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (patient_id) REFERENCES users(user_id)
 );
+
+
 CREATE TABLE admissions (
     admission_id INT AUTO_INCREMENT PRIMARY KEY,
     patient_id INT NOT NULL,
     admission_date DATETIME NOT NULL,
     discharge_date DATETIME, -- Nullable for ongoing admissions
-    reason VARCHAR(65535) NOT NULL,
+    reason TEXT NOT NULL,
     status ENUM('admitted', 'discharged') NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (patient_id) REFERENCES users(user_id)
@@ -56,7 +58,7 @@ CREATE TABLE discharges (
     discharge_id INT AUTO_INCREMENT PRIMARY KEY,
     admission_id INT NOT NULL,
     discharge_date DATETIME NOT NULL,
-    notes VARCHAR(65535),
+    notes TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (admission_id) REFERENCES admissions(admission_id)
 );
