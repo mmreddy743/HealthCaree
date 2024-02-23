@@ -1,0 +1,165 @@
+/* General layout */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;
+}
+
+/* Navbar styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #343a40;
+  color: #f8f9fa;
+  height: 50px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-links a {
+  color: #f8f9fa;
+  margin-left: 20px;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
+}
+
+.navbar-links a:hover {
+  color: #adb5bd;
+  text-decoration: none;
+}
+
+/* Sidebar styles */
+.sidebar {
+  height: calc(100vh - 50px);
+  overflow-y: auto;
+  background-color: #495057;
+  color: white;
+  width: 250px;
+  position: fixed;
+  left: -250px;
+  top: 50px;
+  bottom: 0;
+  transition: left 0.3s;
+  padding-top: 20px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar-profile {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.sidebar-profile img {
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 3px solid #f8f9fa;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li a {
+  color: #f8f9fa;
+  text-decoration: none;
+  display: block;
+  padding: 10px 20px;
+  transition: background-color 0.3s;
+}
+
+.sidebar ul li a:hover {
+  background-color: #6c757d;
+}
+
+/* Main content styles */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #e9ecef;
+}
+
+.main-content.sidebar-open {
+  margin-left: 250px;
+}
+
+.appointments .appointment {
+  background-color: #f8f9fa;
+  color: #343a40;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-left: 5px solid #343a40;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Schedule Appointment Form */
+.appointment-form {
+  margin-bottom: 20px;
+}
+
+.appointment-form form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.appointment-form input,
+.appointment-form button {
+  padding: 8px;
+  font-size: 16px;
+}
+
+.appointment-form button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.appointment-form button:hover {
+  background-color: #0056b3;
+}
+
+/* Appointments & Previous Visits */
+.appointment-sections {
+  display: flex;
+  justify-content: space-between;
+}
+
+.scheduled-appointments,
+.previous-visits {
+  flex: 1;
+  margin-right: 10px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.previous-visits {
+  margin-right: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .appointment-sections {
+      flex-direction: column;
+  }
+
+  .scheduled-appointments,
+  .previous-visits {
+      margin-right: 0;
+      margin-bottom: 10px;
+  }
+}

@@ -10,6 +10,9 @@ import MainPage from './pages/MainPage';
 import AdminDashboard from './components/Accounts/Admin/AdminDashboard';
 import PatientDashboard from './components/Accounts/Patient/PatientDashboard';
 import ProviderDashboard from './components/Accounts/Provider/ProviderDashboard';
+//styling rohith 
+import './styling/Dashboards.css'
+
 
 //Mudhukar
 import AdmitPatient from './components/Admissions/AdmitPatient'
@@ -26,8 +29,8 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<LoginPage />} />
-        <Route path="/main" element={<MainPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/" element={<MainPage />} />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/patient-dashboard" element={<PatientDashboard />} />
         <Route path="/provider-dashboard" element={<ProviderDashboard />} />
