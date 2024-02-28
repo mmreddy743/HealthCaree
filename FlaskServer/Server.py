@@ -50,8 +50,6 @@ def changePassword():
     #return true/false
 
 
-app = Flask(_name_)
-CORS(app)
 
 # Database configuration
 db_config = {
@@ -143,5 +141,5 @@ def admit_patient():
             conn.close()
 
 
-if _name_ == '_main_':
+if __name__ == '__main__':
     app.run(debug=True)
