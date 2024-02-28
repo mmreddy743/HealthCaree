@@ -27,9 +27,8 @@ function MainPage() {
               <li><Link to="/admin-dashboard">Admin Page</Link></li>
               <li><Link to="/provider-dashboard">Provider Page</Link></li>
               <li><Link to="/patient-dashboard">Patient Page</Link></li>
-              <li><Link to="/make-appointment">Make Appointment</Link></li>
-              <li><Link to="/view-appointment">View Appointments</Link></li>
-              <li><Link to="/view-payments">Payments</Link></li>
+              <li><Link to="/make-appointment">Appointment</Link></li>
+              <li><Link to="/payments">Payments</Link></li>
               <li><Link to="/admit-patient">Admission</Link></li>
               <li><Link to="/discharge-patient">Discharge</Link></li>
             </ul>
