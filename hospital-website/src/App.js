@@ -4,6 +4,7 @@ import './App.css';
 
 //Sam
 import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 
 //Rohith
 import MainPage from './pages/MainPage';
@@ -26,8 +27,9 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<LoginPage />} />
-        <Route path="/main" element={<MainPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/" element={<MainPage />} />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/patient-dashboard" element={<PatientDashboard />} />
         <Route path="/provider-dashboard" element={<ProviderDashboard />} />

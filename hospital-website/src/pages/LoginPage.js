@@ -1,32 +1,43 @@
-// src/LoginPage.js
-import React from 'react';
+import React, { useState } from "react";
+import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
+import '../styling/LoginPage.css'
 
-function LoginPage() {
-  const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    // Instead of credential checks, directly navigate to the main page
-    navigate('/main');
-  };
+function LoginPage (props) {
+    const [username, setUsername] = useState('');
+    const [pass, setPass] = useState('');
 
-  return (
-    <div className="login-container">
-      <form onSubmit={handleSubmit}>
-        <h2>Login</h2>
-        <div>
-          <label>Email:</label>
-          <input type="email" />
-        </div>
-        <div>
-          <label>Password:</label>
-          <input type="password" />
-        </div>
-        <button type="submit">Login</button>
-      </form>
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log(username);
+    }
+
+    const handleUsernameChange = (e) => {
+        setUsername(e.target.value);
+    }
+
+    const handlePasswordChange = (e) => {
+        setPass(e.target.value);
+    }
+
+    
+    return (
+      <div className="Login">
+        <div className="auth-form-container">
+            <h2>Login</h2>
+        <form className="login-form" onSubmit={handleSubmit}>
+            <label htmlFor="username">Username</label>
+            <input value={username} type="username" onChange={handleUsernameChange} placeholder="username" id="username" name="username"/>
+            <label htmlFor="password">Password</label>
+            <input value={pass} type="password" onChange={handlePasswordChange} placeholder="*********" id="password" name="password"/>
+            <button type= "submit">Log In</button>
+
+        </form>
+        <li><Link to="/register">Don't have an account? Register here.</Link></li>
+        <button className="pw-button" onClick={() => props.onFormSwitch('register')}>Forgot Password?</button>
     </div>
-  );
+    </div>
+    )
 }
-
 export default LoginPage;
