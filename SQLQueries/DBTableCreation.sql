@@ -62,3 +62,15 @@ CREATE TABLE discharges (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (admission_id) REFERENCES admissions(admission_id)
 );
+
+
+DROP TABLE IF EXISTS appointments;
+
+SELECT * FROM appointments;
+
+CREATE TABLE appointments (
+    appointment_id INT AUTO_INCREMENT PRIMARY KEY,
+    appointment_date DATE NOT NULL,
+    appointment_time TIME NOT NULL,
+    doctor_name VARCHAR(255) NOT NULL
+);
