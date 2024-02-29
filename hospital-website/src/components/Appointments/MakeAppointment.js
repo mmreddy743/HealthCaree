@@ -24,6 +24,39 @@ function MakeAppointment() {
     setAppointments(appointments.filter(appointment => appointment.id !== id));
   };
 
+  // Handle form submission
+  const handleSubmit = async (event) => {
+    event.preventDefault(); // Prevent default form submission
+
+    const formData = new FormData(event.target);
+    const appointmentData = {
+      date: formData.get('date'), // Ensure your inputs have the 'name' attribute
+      time: formData.get('time'),
+      doctor: formData.get('doctor'),
+    };
+
+    try {
+      const response = await fetch('http://127.0.0.1:5000/makeAppointment', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(appointmentData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      const responseData = await response.json();
+      console.log(responseData); // Handle or display success message
+
+      // Optionally, update your appointments state here with the new appointment
+    } catch (error) {
+      console.error('There was a problem with your fetch operation:', error);
+      // Handle or display error message
+    }
+  };
+
   return (
     <div className="dashboard">
       {/* Navbar */}
@@ -46,10 +79,10 @@ function MakeAppointment() {
       <div className={`main-content ${isSidebarOpen ? 'sidebar-open' : ''}`}>
         <h3>Schedule New Appointment</h3>
         <div className="appointment-form">
-          <form>
-            <input type="date" placeholder="Select Date" required />
-            <input type="time" placeholder="Select Time" required />
-            <input type="text" placeholder="Doctor's Name" required />
+          <form onSubmit={handleSubmit}>
+            <input name="date" type="date" placeholder="Select Date" required />
+            <input name="time" type="time" placeholder="Select Time" required />
+            <input name="doctor" type="text" placeholder="Doctor's Name" required />
             <button type="submit">Submit</button>
           </form>
         </div>

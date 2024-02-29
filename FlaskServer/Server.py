@@ -15,7 +15,7 @@ from flask_login import current_user, LoginManager,login_user, logout_user,login
 import mysql.connector
 from mysql.connector import Error
 from flask_cors import CORS
-
+from datetime import datetime
 
 app = Flask(__name__)
 app.register_blueprint
@@ -50,15 +50,15 @@ def changePassword():
     #return true/false
 
 
-app = Flask(_name_)
+app = Flask(__name__)
 CORS(app)
 
 # Database configuration
 db_config = {
     'host': 'localhost',
     'user': 'root',
-    'password': '',
-    'database': 'healthcaredata'
+    'password': 'raman',
+    'database': 'Hospital-Website-DB'
 }
 
 # Connect to the database
@@ -142,6 +142,32 @@ def admit_patient():
         if conn:
             conn.close()
 
+@app.route('/makeAppointment', methods=['POST'])
+def makeAppointment():
+    data = request.json
+    appointment_date = data['date']  # Ensure the date is in 'YYYY-MM-DD' format
+    appointment_time = data['time']  # Ensure the time is in 'HH:MM:SS' format
+    doctor_name = data['doctor']
 
-if _name_ == '_main_':
+    query = """INSERT INTO appointments (appointment_date, appointment_time, doctor_name)
+               VALUES (%s, %s, %s)"""
+    try:
+        conn = db_connection()
+        if conn is not None:
+            with conn.cursor() as cursor:
+                cursor.execute(query, (appointment_date, appointment_time, doctor_name))
+                conn.commit()
+            return jsonify({'message': 'Appointment created successfully'}), 201
+        else:
+            return jsonify({'message': 'Database connection could not be established'}), 500
+    except Error as e:
+        if conn is not None:
+            conn.rollback()
+        print(f"Error inserting into database: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn is not None:
+            conn.close()
+
+if __name__ == '__main__':
     app.run(debug=True)
