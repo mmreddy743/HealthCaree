@@ -27,6 +27,7 @@
 (6) Weekly Progress Reports 5%
 
 + Presentation at the semester end?
+  - There wouldn't be any Presentation we just need to upload a recorded video of working project. 
 
 ## MEMBERS
 

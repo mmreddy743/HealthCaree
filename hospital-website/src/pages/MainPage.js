@@ -1,8 +1,11 @@
-// src/MainPage.js
-import React from 'react';
 import { Link } from 'react-router-dom';
 import styles from '../styling/MainPage.module.css'  
 
+
+
+import React from 'react';
+import styles from '../styling/MainPage.module.css'  
+// Used modules because not to overlap this css settings on redirected pages
 
 
 function MainPage() {
@@ -13,7 +16,7 @@ function MainPage() {
           Project Hospital
         </div>
         <div className={styles.navLinks}>
-          <Link to="/register">Sign Up</Link>
+          <Link to="/signup">Sign Up</Link>
           <Link to="/login">Login</Link>
         </div>
       </nav>
@@ -27,9 +30,8 @@ function MainPage() {
               <li><Link to="/admin-dashboard">Admin Page</Link></li>
               <li><Link to="/provider-dashboard">Provider Page</Link></li>
               <li><Link to="/patient-dashboard">Patient Page</Link></li>
-              <li><Link to="/make-appointment">Make Appointment</Link></li>
-              <li><Link to="/view-appointment">View Appointments</Link></li>
-              <li><Link to="/view-payments">Payments</Link></li>
+              <li><Link to="/make-appointment">Appointment</Link></li>
+              <li><Link to="/payments">Payments</Link></li>
               <li><Link to="/admit-patient">Admission</Link></li>
               <li><Link to="/discharge-patient">Discharge</Link></li>
             </ul>

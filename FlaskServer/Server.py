@@ -12,7 +12,9 @@ import json
 import hashlib
 from flask import Flask, request, jsonify
 from flask_login import current_user, LoginManager,login_user, logout_user,login_required
-
+import mysql.connector
+from mysql.connector import Error
+from flask_cors import CORS
 
 
 app = Flask(__name__)

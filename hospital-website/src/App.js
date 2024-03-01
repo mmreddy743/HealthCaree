@@ -11,6 +11,9 @@ import MainPage from './pages/MainPage';
 import AdminDashboard from './components/Accounts/Admin/AdminDashboard';
 import PatientDashboard from './components/Accounts/Patient/PatientDashboard';
 import ProviderDashboard from './components/Accounts/Provider/ProviderDashboard';
+//styling rohith 
+import './styling/Dashboards.css'
+
 
 //Mudhukar
 import AdmitPatient from './components/Admissions/AdmitPatient'
@@ -22,13 +25,13 @@ import MakeAppointment from './components/Appointments/MakeAppointment'
 import ViewAppointment from './components/Appointments/ViewAppointment'
 import MakePayments from './components/Payments/MakePayments'
 import ViewPayments from './components/Payments/ViewPayments'
+import Payments from './components/Payments/Payments'
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
         <Route path="/" element={<MainPage />} />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/patient-dashboard" element={<PatientDashboard />} />
@@ -40,6 +43,7 @@ function App() {
         <Route path="/discharge-patient" element={<DischargePatient />} />
         <Route path="/make-payments" element={<MakePayments />} />
         <Route path="/view-payments" element={<ViewPayments />} />
+        <Route path="/payments" element={<Payments />} />
       </Routes>
     </Router>
   );
