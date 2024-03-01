@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom';
+import styles from '../styling/MainPage.module.css'  
+
+
 
 import React from 'react';
 import styles from '../styling/MainPage.module.css'  
@@ -40,4 +43,3 @@ function MainPage() {
 }
 
 export default MainPage;
-

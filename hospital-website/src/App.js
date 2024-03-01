@@ -4,6 +4,7 @@ import './App.css';
 
 //Sam
 import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 
 //Rohith
 import MainPage from './pages/MainPage';
