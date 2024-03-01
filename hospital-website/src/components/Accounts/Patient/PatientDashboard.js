@@ -1,7 +1,6 @@
 import '../../../styling/Dashboards.css'; 
 import React, { useState } from 'react';
 
-
 function PatientDashboard() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -28,8 +27,9 @@ function PatientDashboard() {
         </div>
         <ul>
           <li><a href="#">Home</a></li>
-          <li><a href="#">My Appointments</a></li>
+          <li><a href="/make-appointment">My Appointments</a></li>
           <li><a href="#">Medical Records</a></li>
+          <li><a href="/payments">Payments</a></li> {/* Added Payments Page Link */}
           <li><a href="#">Logout</a></li>
         </ul>
       </div>
@@ -38,14 +38,6 @@ function PatientDashboard() {
       <div className={`main-content ${isSidebarOpen ? 'sidebar-open' : ''}`}>
         <h3>Welcome to the Patient Dashboard</h3>
         {/* Schedule Appointment Form */}
-        <div className="appointment-form">
-          <h4>Schedule an Appointment</h4>
-          <form>
-            <input type="date" placeholder="Select Date" />
-            <input type="time" placeholder="Select Time" />
-            <button type="submit">Schedule</button>
-          </form>
-        </div>
 
         {/* Appointments & Previous Visits */}
         <div className="appointment-sections">

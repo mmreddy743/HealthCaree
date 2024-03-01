@@ -24,6 +24,7 @@ import MakeAppointment from './components/Appointments/MakeAppointment'
 import ViewAppointment from './components/Appointments/ViewAppointment'
 import MakePayments from './components/Payments/MakePayments'
 import ViewPayments from './components/Payments/ViewPayments'
+import Payments from './components/Payments/Payments'
 
 function App() {
   return (
@@ -41,6 +42,7 @@ function App() {
         <Route path="/discharge-patient" element={<DischargePatient />} />
         <Route path="/make-payments" element={<MakePayments />} />
         <Route path="/view-payments" element={<ViewPayments />} />
+        <Route path="/payments" element={<Payments />} />
       </Routes>
     </Router>
   );
