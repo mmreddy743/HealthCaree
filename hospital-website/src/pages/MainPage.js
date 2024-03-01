@@ -2,9 +2,8 @@ import { Link } from 'react-router-dom';
 import styles from '../styling/MainPage.module.css'  
 
 
-
 import React from 'react';
-import styles from '../styling/MainPage.module.css'  
+
 // Used modules because not to overlap this css settings on redirected pages
 
 
