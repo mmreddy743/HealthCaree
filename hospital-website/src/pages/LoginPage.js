@@ -34,8 +34,8 @@ function LoginPage (props) {
             <button type= "submit">Log In</button>
 
         </form>
-        <li><Link to="/register">Don't have an account? Register here.</Link></li>
-        <button className="pw-button" onClick={() => props.onFormSwitch('register')}>Forgot Password?</button>
+        <li><Link to="/signup">Don't have an account? Register here.</Link></li>
+        <li><Link to="/ForgotPasswordPage">Forgot password ? click here to Reset</Link></li>
     </div>
     </div>
     )
