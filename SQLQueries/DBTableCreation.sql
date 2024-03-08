@@ -47,7 +47,7 @@ CREATE TABLE payments (
 );
 
 
-CREATE TABLE admissions (
+CREATE TABLE admissionsmmr (
     admission_id INT AUTO_INCREMENT PRIMARY KEY,
     patient_id INT NOT NULL,
     admission_date DATETIME NOT NULL,
@@ -57,7 +57,7 @@ CREATE TABLE admissions (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (patient_id) REFERENCES users(user_id)
 );
-CREATE TABLE discharges (
+CREATE TABLE dischargesmmr (
     discharge_id INT AUTO_INCREMENT PRIMARY KEY,
     admission_id INT NOT NULL,
     discharge_date DATETIME NOT NULL,

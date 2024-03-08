@@ -30,6 +30,9 @@ def db_connection():
         print(f"Error connecting to MySQL: {e}")
         return None
 
+
+
+
 @app.route('/test-db')
 def test_db():
     conn = db_connection()  # Use the existing db_connection function
@@ -46,31 +49,21 @@ def test_db():
                 conn.close()
     else:
         return jsonify({'message': 'Database connection was not established'}), 500
+    
+
+
+
 @app.route('/')
 def home():
     return jsonify({'message': 'Welcome to the Flask API'}), 200
 
-@app.route('/api/discharge', methods=['POST'])
-def discharge_patient():
-    data = request.json
-    query = """
-        INSERT INTO dischargesMMR (admission_id, discharge_date, notes)
-        VALUES (%s, %s, %s)
-    """
-    # Assuming data is validated and sanitized correctly
-    conn = db_connection()
-    if conn:
-        try:
-            with conn.cursor() as cursor:
-                cursor.execute(query, (data['admission_id'], data['discharge_date'], data['notes']))
-                conn.commit()
-                return jsonify({'message': 'Patient discharged successfully'}), 201
-        except Error as e:
-            return jsonify({'message': f'Database error: {str(e)}'}), 500
-        finally:
-            conn.close()
-    else:
-        return jsonify({'message': 'Failed to connect to the database'}), 500
+
+
+
+
+
+
+
 
 @app.route('/api/login', methods=['POST'])
 def login():
@@ -94,6 +87,8 @@ def login():
     else:
         return jsonify({'message': 'Failed to connect to the database'}), 500
 
+
+
 @app.route('/api/register', methods=['POST'])
 def register():
     info = request.get_json()
@@ -102,6 +97,7 @@ def register():
     firstName = info.get('firstName')
     lastName = info.get('lastName')
     phoneNumber = info.get('phoneNumber')
+    role = info.get('role')  # Capture the role from the request
     securityQuestion = info.get('securityQuestion')
     securityAnswer = info.get('securityAnswer')
 
@@ -114,16 +110,22 @@ def register():
                     return jsonify({'message': 'Email already in use'}), 409
 
                 hashed_password = hashlib.md5(password.encode()).hexdigest()
+                # Include the role in the INSERT statement
                 cursor.execute("""
-                    INSERT INTO users (email, password, first_name, last_name, phone_number, security_question, security_answer) 
-                    VALUES (%s, %s, %s, %s, %s, %s, %s)
-                    """, (email, hashed_password, firstName, lastName, phoneNumber, securityQuestion, securityAnswer))
+                    INSERT INTO users (email, password, first_name, last_name, phone_number, role, security_question, security_answer) 
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                    """, (email, hashed_password, firstName, lastName, phoneNumber, role, securityQuestion, securityAnswer))
                 conn.commit()
                 return jsonify({'message': 'Registration successful'}), 201
+        except Error as e:
+            return jsonify({'message': str(e)}), 500
         finally:
             conn.close()
     else:
-        return jsonify({'message': 'Failed to connect to ----the database'}), 500
+        return jsonify({'message': 'Failed to connect to the database'}), 500
+
+
+
 
 @app.route('/api/reset-password', methods=['POST'])
 def forgot_password():
@@ -145,6 +147,59 @@ def forgot_password():
                     return jsonify({'message': 'Password reset successful'}), 200
                 else:
                     return jsonify({'message': 'Invalid email, security question, or security answer'}), 401
+        finally:
+            conn.close()
+    else:
+        return jsonify({'message': 'Failed to connect to the database'}), 500
+
+
+
+
+@app.route('/api/admissions', methods=['POST'])
+def admit_patient():
+    data = request.json
+    query = """
+        INSERT INTO admissionsMMR (patient_id, admission_date, discharge_date, reason, status)
+        VALUES (%s, %s, %s, %s, %s)
+    """
+    try:
+        conn = db_connection()
+        if conn:
+            with conn.cursor(dictionary=True) as cursor:
+                cursor.execute(query, (
+                    data.get('patientID'), 
+                    data.get('admissionDate'), 
+                    data.get('dischargeDate', None),  # Assuming this can be None
+                    data.get('reason'), 
+                    data.get('status')
+                ))
+                conn.commit()
+            return jsonify({'message': 'Patient admitted successfully'}), 201
+    except Error as e:
+        print(f"Error inserting into database: {e}")
+        return jsonify({'message': 'Error admitting patient from backend'}), 500
+    
+    finally:
+        if conn:
+            conn.close()
+
+@app.route('/api/discharge', methods=['POST'])
+def discharge_patient():
+    data = request.json
+    query = """
+        INSERT INTO dischargesMMR (admission_id, discharge_date, notes)
+        VALUES (%s, %s, %s)
+    """
+    # Assuming data is validated and sanitized correctly
+    conn = db_connection()
+    if conn:
+        try:
+            with conn.cursor() as cursor:
+                cursor.execute(query, (data['admission_id'], data['discharge_date'], data['notes']))
+                conn.commit()
+                return jsonify({'message': 'Patient discharged successfully'}), 201
+        except Error as e:
+            return jsonify({'message': f'Database error: {str(e)}'}), 500
         finally:
             conn.close()
     else:
