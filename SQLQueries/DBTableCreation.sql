@@ -1,13 +1,16 @@
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(100) UNIQUE NOT NULL, 
-    password VARCHAR(255) NOT NULL,  -- hashed value with MD5 (128bit)
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL, -- hashed value with MD5 (128bit)
     role ENUM('admin', 'patient', 'provider') NOT NULL,
     first_name VARCHAR(100),
     last_name VARCHAR(100),
     phone_number VARCHAR(15),
+    security_question VARCHAR(255),
+    security_answer VARCHAR(255), -- Consider applying similar security measures as passwords
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
 
 CREATE TABLE addresses (
     address_id INT AUTO_INCREMENT PRIMARY KEY,

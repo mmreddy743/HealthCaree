@@ -7,17 +7,42 @@ function ForgotPasswordPage() {
     const [retypePassword, setRetypePassword] = useState('');
     const [securityQuestion, setSecurityQuestion] = useState('');
     const [securityAnswer, setSecurityAnswer] = useState('');
+    const [resetError, setResetError] = useState('');
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Here you should add your logic for password reset
-        // This could include validating the inputs and sending them to your server
-        // For demonstration purposes, I'm going to log the data and navigate to login
-        console.log({ email, newPassword, retypePassword, securityQuestion, securityAnswer });
-        
-        // Assuming everything goes well, you could navigate to the login page:
-        // navigate('/login');
+
+        // Validate inputs, for example, check if passwords match
+        if (newPassword !== retypePassword) {
+            setResetError("Passwords do not match.");
+            return;
+        }
+
+        try {
+            const response = await fetch('http://127.0.0.1:5000/api/reset-password', { // Replace with your actual endpoint
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email,
+                    newPassword, // Make sure the backend hashes the password before storing
+                    securityQuestion,
+                    securityAnswer,
+                }),
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+                navigate('/login'); // Redirect to login page upon successful password reset
+            } else {
+                setResetError(data.message || 'Failed to reset password, please check your details and try again.');
+            }
+        } catch (error) {
+            console.error('Reset password error:', error);
+            setResetError('Reset password failed due to technical issues, please try again later.');
+        }
     };
 
     return (
@@ -53,15 +78,17 @@ function ForgotPasswordPage() {
                         required
                     />
                     <label htmlFor="securityQuestion">Security Question</label>
-                    <input 
-                        type="text" 
+                    <select 
                         id="securityQuestion" 
                         value={securityQuestion}
                         onChange={(e) => setSecurityQuestion(e.target.value)}
-                        placeholder="Enter your security question"
-                        required
-                    />
-                    <label htmlFor="securityAnswer">Answer</label>
+                        required>
+                        <option value="">Select a security question</option>
+                        <option value="motherMaidenName">What is your mother's maiden name?</option>
+                        <option value="firstPet">What was the name of your first pet?</option>
+                        <option value="birthCity">In what city were you born?</option>
+                    </select>
+                    <label htmlFor="securityAnswer">Security Answer</label>
                     <input 
                         type="text" 
                         id="securityAnswer" 
@@ -71,6 +98,7 @@ function ForgotPasswordPage() {
                         required
                     />
                     <button type="submit">Reset Password</button>
+                    {resetError && <div className="error-message">{resetError}</div>}
                 </form>
                 <Link to="/login">Back to Login</Link>
             </div>
