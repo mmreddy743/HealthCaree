@@ -1,116 +1,131 @@
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import '../styling/LoginPage.css'; // Make sure this path matches your file structure
 
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
-import axios from "axios"; // Import axios for making HTTP requests
+function RegisterPage() {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [retypePassword, setRetypePassword] = useState('');
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [phoneNumber, setPhoneNumber] = useState('');
+    const [role, setRole] = useState('');
+    const [securityQuestion, setSecurityQuestion] = useState('');
+    const [securityAnswer, setSecurityAnswer] = useState('');
+    const [errorMessage, setErrorMessage] = useState('');
 
-function RegisterPage(props) {
-  const [username, setUsername] = useState("");
-  const [pass, setPass] = useState("");
-  const [name, setName] = useState("");
-  const [answer1, setAnswer1] = useState("");
-  const [answer2, setAnswer2] = useState("");
-  const [usernameAvailable, setUsernameAvailable] = useState(true); // State to track username availability
-  const [errorMessage, setErrorMessage] = useState(""); // State to store any error messages
+    const navigate = useNavigate();
 
-  const navigate = useNavigate();
+    // Password validation function
+    const isValidPassword = (password) => {
+        const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+        return regex.test(password);
+    };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-    // Check username availability before sending data
-    const response = await axios.post("http://127.0.0.1:5000/checkUsername", {
-      params: { username }, // Send username as a query parameter
-    });
-    console.log('I was triggered during componentDidMount')
-    if (response.data.available) {
-      setUsernameAvailable(true);
-      setErrorMessage("");
-
-      // Send data to server if username is available
-      try {
-        const data = {
-          username,
-          password: pass, // Assuming password is sent without modification
-          name,
-          answer1,
-          answer2,
-        };
-
-        const response = await axios.post("/register", data); // Send POST request
-
-        if (response.status === 200) {
-          // Registration successful, redirect to login page
-          navigate("/login");
-        } else {
-          // Handle unexpected response status
-          console.error("Unexpected response status:", response.status);
-          setErrorMessage("Registration failed, please try again later.");
+        // Check if passwords match
+        if (password !== retypePassword) {
+            setErrorMessage("Passwords do not match.");
+            return;
         }
-      } catch (error) {
-        // Handle errors during submission
-        console.error("Error:", error);
-        setErrorMessage("Registration failed, please check your details.");
-      }
-    } else {
-      setUsernameAvailable(false);
-      setErrorMessage("Username already taken, please choose another.");
-    }
-  };
 
-  // ... existing handle*Change functions
-    const handleUsernameChange = (e) => {
-        setUsername(e.target.value);
-    }
+        // Validate password
+        if (!isValidPassword(password)) {
+            setErrorMessage("Password must be at least 8 characters long, include a number, a special character, and an uppercase letter.");
+            return;
+        }
 
-    const handlePasswordChange = (e) => {
-        setPass(e.target.value);
-    }
+        // Add other validation as necessary
 
-    const handleNameChange = (e) => {
-        setName(e.target.value);
-    }
+        try {
+            const response = await fetch("http://127.0.0.1:5000/api/register", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email,
+                    password,
+                    firstName,
+                    lastName,
+                    phoneNumber,
+                    role,
+                    securityQuestion,
+                    securityAnswer,
+                }),
+            });
 
-    const handleAnswer1Change = (e) => {
-        setAnswer1(e.target.value);
-    }
+            if (response.ok) {
+              // Display registration success message
+              setErrorMessage("Registration successful! Redirecting to login...");
+          
+              // Set a timeout to navigate after showing the message
+              setTimeout(() => {
+                  navigate("/login");
+              }, 3000); 
+            } else {
+                const data = await response.json();
+                setErrorMessage(data.message || "Registration failed, please try again later.");
+            }
+        } catch (error) {
+            console.error("Registration error:", error);
+            setErrorMessage("Registration failed, please check your details.");
+        }
+    };
 
-    const handleAnswer2Change = (e) => {
-        setAnswer2(e.target.value);
-    }
+    return (
+        <div className="Login">
+            <div className="auth-form-container">
+                <h2>Register</h2>
+                <form className="register-form" onSubmit={handleSubmit}>
+                    <label htmlFor="email">Email</label>
+                    <input value={email} onChange={e => setEmail(e.target.value)} type="email" id="email" name="email" placeholder="example@email.com" required />
 
-  return (
-    <div className="Login">
-      <div className="auth-form-container">
-        <h2>Register</h2>
-        <form className="register-form" onSubmit={handleSubmit}>
-          {/* ... existing form fields */}
-          <label htmlFor="name">Full name</label>
-            <input value={name} name="name" onChange={handleNameChange} id="name" placeholder="John Smith"/>
-            <label htmlFor="username">Username</label>
-            <input value={username} type="username" onChange={handleUsernameChange} placeholder="username" id="username" name="username"/>
-            <label htmlFor="password">Password</label>
-            <input value={pass} type="password" onChange={handlePasswordChange} placeholder="*********" id="password" name="password"/>
-            <label htmlFor="answer1">What is your mother's maiden name?</label>
-            <input value={answer1} type="answer1" onChange={handleAnswer1Change} id="answer1" name="answer1"/>
-            <label htmlFor="answer2">What city were you born in?</label>
-            <input value={answer2} type="answer2" onChange={handleAnswer2Change} id="answer2" name="answer2"/>
-            
+                    <label htmlFor="password">Password</label>
+                    <input value={password} onChange={e => setPassword(e.target.value)} type="password" id="password" name="password" placeholder="Enter password" required />
 
-          {errorMessage && <p className="error-message">{errorMessage}</p>}
+                    <label htmlFor="retypePassword">Retype Password</label>
+                    <input value={retypePassword} onChange={e => setRetypePassword(e.target.value)} type="password" id="retypePassword" name="retypePassword" placeholder="Retype password" required />
 
-          <button type="submit">Register</button>
-        </form>
+                    <label htmlFor="firstName">First Name</label>
+                    <input value={firstName} onChange={e => setFirstName(e.target.value)} type="text" id="firstName" name="firstName" placeholder="First Name" />
 
-        <li>
-          <Link to="/login">
-            Already have an account? Login here
-          </Link>
-        </li>
-      </div>
-    </div>
-  );
+                    <label htmlFor="lastName">Last Name</label>
+                    <input value={lastName} onChange={e => setLastName(e.target.value)} type="text" id="lastName" name="lastName" placeholder="Last Name" />
+
+                    <label htmlFor="phoneNumber">Phone Number</label>
+                    <input value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} type="text" id="phoneNumber" name="phoneNumber" placeholder="123-456-7890" />
+
+                    <label htmlFor="role">Role</label>
+                    <select value={role} onChange={e => setRole(e.target.value)} id="role" name="role" required>
+                        <option value="">Select your role</option>
+                        <option value="admin">Admin</option>
+                        <option value="provider">Provider</option>
+                        <option value="patient">Patient</option>
+                    </select>
+
+                    <label htmlFor="securityQuestion">Security Question</label>
+                    <select value={securityQuestion} onChange={e => setSecurityQuestion(e.target.value)} id="securityQuestion" required>
+                        <option value="">Select a Security Question</option>
+                        <option value="motherMaidenName">What is your mother's maiden name?</option>
+                        <option value="firstPet">What was the name of your first pet?</option>
+                        <option value="birthCity">In what city were you born?</option>
+                    </select>
+
+                    <label htmlFor="securityAnswer">Security Answer</label>
+                    <input value={securityAnswer} onChange={e => setSecurityAnswer(e.target.value)} type="text" id="securityAnswer" name="securityAnswer" placeholder="Answer" required />
+
+                    {errorMessage && <p className="error-message">{errorMessage}</p>}
+
+                    <button type="submit">Register</button>
+                </form>
+
+                <Link to="/login">Already have an account? Login here.</Link>
+            </div>
+        </div>
+    );
 }
 
 export default RegisterPage;
-

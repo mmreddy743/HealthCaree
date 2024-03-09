@@ -5,6 +5,7 @@ import './App.css';
 //Sam
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
 
 //Rohith
 import MainPage from './pages/MainPage';
@@ -15,7 +16,7 @@ import ProviderDashboard from './components/Accounts/Provider/ProviderDashboard'
 import './styling/Dashboards.css'
 
 
-//Mudhukar
+//Madhukar
 import AdmitPatient from './components/Admissions/AdmitPatient'
 import DischargePatient from './components/Discharges/DischargePatient'
 
@@ -32,6 +33,9 @@ function App() {
     <Router>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<RegisterPage />} />  // Add this line
+        <Route path="/ForgotPasswordPage" element={<ForgotPasswordPage />} />
+
         <Route path="/" element={<MainPage />} />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/patient-dashboard" element={<PatientDashboard />} />

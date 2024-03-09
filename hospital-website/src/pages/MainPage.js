@@ -1,29 +1,22 @@
-import { Link } from 'react-router-dom';
-import styles from '../styling/MainPage.module.css'  
-
-
 import React from 'react';
-
-// Used modules because not to overlap this css settings on redirected pages
-
+import { Link } from 'react-router-dom';
+import styles from '../styling/MainPage.module.css'; // Make sure the path matches your file structure
 
 function MainPage() {
   return (
     <div className={styles.mainPage}>
       <nav className={styles.mainNav}>
-        <div className={styles.logo}>
-          Project Hospital
-        </div>
+        <div className={styles.logo}>Project Hospital</div>
         <div className={styles.navLinks}>
           <Link to="/signup">Sign Up</Link>
           <Link to="/login">Login</Link>
+          <Link to= "/ForgotPasswordPage">Forgot Password</Link>
         </div>
       </nav>
       <div className={styles.mainContent}>
         <h1>Welcome to Project Hospital</h1>
         <p>Your one-stop solution for managing healthcare seamlessly.</p>
         <div className={styles.linksContainer}>
-          {/* Remove after development */}
           <nav>
             <ul>
               <li><Link to="/admin-dashboard">Admin Page</Link></li>
