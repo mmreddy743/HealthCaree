@@ -9,8 +9,7 @@ def db_connection():
             host=db_config['host'],
             user=db_config['user'],
             password=db_config['password'],
-            database=db_config['database'],
-            auth_plugin='mysql_native_password'
+            database=db_config['database']
         )
         return conn
     except Error as e:

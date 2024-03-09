@@ -12,7 +12,7 @@ CORS(app)
 db_config = {
     'host': 'localhost',
     'user': 'root',
-    'password': 'Myra@7743',
+    'password': '',
     'database': 'healthcaredata'
 }
 

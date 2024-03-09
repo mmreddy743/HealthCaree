@@ -37,12 +37,14 @@ def password_reset_service(info, get_user_by_email, update_password):
     securityAnswer = info.get('securityAnswer')
 
     user = get_user_by_email(email)
-    if user and user.security_question == securityQuestion and user.security_answer == securityAnswer:
+    # Assuming the security question and answer are at indices 6 and 7, respectively
+    if user and user[7] == securityQuestion and user[8] == securityAnswer:
         hashed_password = hash_password(newPassword)
         update_password(email, hashed_password)
         return jsonify({'message': 'Password reset successful'}), 200
     else:
         return jsonify({'message': 'Invalid email, security question, or security answer'}), 401
+
 
 def admit_patient_service(data, admit_patient):
     patient_id = data.get('patientID')
@@ -70,12 +72,8 @@ def discharge_patient_service(data, discharge_func):
     discharge_date = data.get('discharge_date')
     notes = data.get('notes')
 
-    # Use the renamed function parameter to avoid recursion
-    discharged = discharge_func({
-        'admission_id': admission_id,
-        'discharge_date': discharge_date,
-        'notes': notes
-    })
+    # Assuming `discharge_func` correctly handles the database operation
+    discharged = discharge_func(admission_id, discharge_date, notes)
 
     if discharged:
         return jsonify({'message': 'Patient discharged successfully'}), 201
