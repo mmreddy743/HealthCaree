@@ -45,14 +45,18 @@ function MakeAppointment() {
       {/* Main content area */}
       <div className={`main-content ${isSidebarOpen ? 'sidebar-open' : ''}`}>
         <h3>Schedule New Appointment</h3>
-        <div className="appointment-form">
+        {/* <div className="appointment-form">
           <form>
             <input type="date" placeholder="Select Date" required />
             <input type="time" placeholder="Select Time" required />
             <input type="text" placeholder="Doctor's Name" required />
             <button type="submit">Submit</button>
           </form>
-        </div>
+        </div> */}
+        <p>To book an appointment, please view the available times and select your preferred slot.</p>
+        <Link to="/view-appointment"><button>View Available Appointments</button></Link>
+
+
 
         <h3>Current Appointments</h3>
         <table>
