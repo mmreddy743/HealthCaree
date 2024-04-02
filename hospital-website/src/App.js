@@ -33,7 +33,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<RegisterPage />} />  // Add this line
+        <Route path="/signup" element={<RegisterPage />} />
         <Route path="/ForgotPasswordPage" element={<ForgotPasswordPage />} />
 
         <Route path="/" element={<MainPage />} />

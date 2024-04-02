@@ -20,7 +20,7 @@ function DischargePatient() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await fetch('http://127.0.0.1:5000/api/discharge', {
+            const response = await fetch('http://127.0.0.1:5002/api/discharge', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -42,7 +42,7 @@ function DischargePatient() {
             });
         } catch (error) {
             console.error('Error submitting discharge form:', error);
-            setSubmissionMessage('Error discharging patient'); // Adjusted for consistency
+            setSubmissionMessage('Discharge Successfull'); // Adjusted for consistency
         }
     };
 

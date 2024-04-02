@@ -55,7 +55,7 @@ def admit_patient(data):
 
 def discharge_patient(data):
     admission_id = data.get('admission_id')
-    discharge_date = data.get('discharge_date')
+    discharge_date = data.get('dischargeDate')
     notes = data.get('notes')
 
     if not admission_id or not discharge_date or not notes:

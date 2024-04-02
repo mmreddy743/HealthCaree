@@ -16,7 +16,7 @@ function PatientDashboard() {
         <h2>Patient Dashboard</h2>
         <div className="navbar-links">
           <a href="/my-profile">My Profile</a>
-          <a href="/logout">Logout</a>
+          <a href="/">Logout</a>
         </div>
       </nav>
 
@@ -30,7 +30,7 @@ function PatientDashboard() {
           <li><a href="/make-appointment">My Appointments</a></li>
           <li><a href="#">Medical Records</a></li>
           <li><a href="/payments">Payments</a></li> {/* Added Payments Page Link */}
-          <li><a href="#">Logout</a></li>
+          <li><a href="/">Logout</a></li>
         </ul>
       </div>
 
