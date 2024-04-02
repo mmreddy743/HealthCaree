@@ -67,18 +67,22 @@ def admit_patient_service(data, admit_patient):
         return jsonify({'message': 'Error admitting patient'}), 500
 
 
-def discharge_patient_service(data, discharge_func):
+def discharge_patient_service(data, discharge_patient):
     admission_id = data.get('admission_id')
     discharge_date = data.get('discharge_date')
     notes = data.get('notes')
 
-    # Assuming `discharge_func` correctly handles the database operation
-    discharged = discharge_func(admission_id, discharge_date, notes)
+    discharged = discharge_patient({
+        'admission_id': admission_id,
+        'discharge_date': discharge_date,
+        'notes': notes
+    })
+
 
     if discharged:
         return jsonify({'message': 'Patient discharged successfully'}), 201
     else:
-        return jsonify({'message': 'Error discharging patient'}), 500
+        return jsonify({'message': 'Patient discharging patient'}), 500
 
 
 
