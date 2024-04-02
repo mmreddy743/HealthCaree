@@ -18,7 +18,8 @@ function AdminDashboard() {
         <div className="navbar-links">
           
           <a href="/doctors">Doctors</a>
-          <a href="/my-account">My Account</a>
+          <a href="/admit-patient">Admit Patient</a>
+          <a href="/discharge-patient">Discharge Patient</a>
           <a href="/logout">Logout</a>
         </div>
       </nav>
@@ -31,7 +32,8 @@ function AdminDashboard() {
         </div>
         <ul>
           <li><a href="#">Dashboard</a></li>
-          <li><a href="#">My Account</a></li>
+          <li><a href="/admit-patient">Admit Patient</a></li>
+          <li><a href="/discharge-patient">Discharge Patient</a></li>
           <li><a href="#">Settings</a></li>
           <li><a href="#">Logout</a></li>
         </ul>

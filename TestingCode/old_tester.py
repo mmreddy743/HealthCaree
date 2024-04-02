@@ -15,7 +15,7 @@ service = Service(executable_path=r"C:\ProgramData\Microsoft\Windows\Start Menu\
 
 driver = webdriver.Chrome(service=service)
 
-base_url = "http://localhost:3000"
+base_url = "http://localhost:5000"
 
 def test_registration_with_valid_details():
     driver.get(base_url + "/login")
