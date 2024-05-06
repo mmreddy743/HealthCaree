@@ -19,6 +19,7 @@ import './styling/Dashboards.css'
 //Madhukar
 import AdmitPatient from './components/Admissions/AdmitPatient'
 import DischargePatient from './components/Discharges/DischargePatient'
+import PatientInfo from './pages/FacadeService';
 
 //Jin
 import ChangeAppointment from './components/Appointments/ChangeAppointment'
@@ -48,6 +49,7 @@ function App() {
         <Route path="/make-payments" element={<MakePayments />} />
         <Route path="/view-payments" element={<ViewPayments />} />
         <Route path="/payments" element={<Payments />} />
+        <Route path="/patients" element={<PatientInfo />} /> 
       </Routes>
     </Router>
   );

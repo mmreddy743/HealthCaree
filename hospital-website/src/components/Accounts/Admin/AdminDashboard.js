@@ -20,6 +20,8 @@ function AdminDashboard() {
           <a href="/doctors">Doctors</a>
           <a href="/admit-patient">Admit Patient</a>
           <a href="/discharge-patient">Discharge Patient</a>
+          <a href="/patients">FacadeService</a>
+
           <a href="/logout">Logout</a>
         </div>
       </nav>
@@ -34,6 +36,7 @@ function AdminDashboard() {
           <li><a href="#">Dashboard</a></li>
           <li><a href="/admit-patient">Admit Patient</a></li>
           <li><a href="/discharge-patient">Discharge Patient</a></li>
+          <li><a href="/patients">FacadeService</a></li> 
           <li><a href="#">Settings</a></li>
           <li><a href="#">Logout</a></li>
         </ul>

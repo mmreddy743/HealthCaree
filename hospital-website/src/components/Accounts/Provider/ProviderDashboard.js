@@ -16,6 +16,9 @@ function ProviderDashboard() {
         <h2>Provider Dashboard</h2>
         <div className="navbar-links">
           <a href="/my-profile">My Profile</a>
+          <a href="/patients">FacadeService</a>
+          
+
           <a href="/logout">Logout</a>
         </div>
       </nav>
@@ -27,6 +30,7 @@ function ProviderDashboard() {
         </div>
         <ul>
           <li><a href="#">Home</a></li>
+          
           <li><a href="#">Scheduled Appointments</a></li>
           <li><a href="#">Logout</a></li>
         </ul>
